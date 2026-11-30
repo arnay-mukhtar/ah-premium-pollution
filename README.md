@@ -15,8 +15,8 @@ This repository holds every script that produced a number, table or figure in th
 
 | Folder | What it holds |
 |---|---|
-| `code/` | One script per analysis step, numbered in the order they were run. For steps 01–46 the first line names the notebook cell it came from; steps 47–53 and `fig5_falsification.py` were written as standalone scripts after the pre-registration checks. |
-| `code/ar_inference.py` | Anderson-Rubin confidence sets with Driscoll-Kraay errors. Imported by steps 27, 30, 32, 33 and 34. Running it directly executes the simulation self-tests reported in Sections 8.3 and 8.4. |
+| `code/` | One script per analysis step, numbered in the order they were run. For steps 01–46 the first line names the notebook cell it came from; steps 47–54 and `fig5_falsification.py` were written as standalone scripts after the pre-registration checks. |
+| `code/ar_inference.py` | Anderson-Rubin confidence sets with Driscoll-Kraay errors. Imported by steps 27, 30, 32, 33, 34 and 54. Running it directly executes the simulation self-tests reported in Sections 8.3 and 8.4. |
 | `data/` | Empty here: download `replication_data.zip` from Zenodo into it (see Section 4). |
 | `figures/` | The five figures as vector PDFs. |
 | `notebooks/` | The two original Colab notebooks, including their outputs, with one API key removed. |
@@ -57,7 +57,7 @@ Because the derived data are included, any step can be run on its own. The main 
 ### Paper element → script
 | Paper | Script |
 |---|---|
-| Table 1, descriptive statistics | `step32` |
+| Table 4, descriptive statistics | `step32` |
 | §5 first stage (effective F 106.89, partial R² 0.2490) | `step19` |
 | §5 full first-stage table | `step40` |
 | §5 pollution-source and winter comparisons (0.265 against 0.117; 0.1845 against 0.2490) | `step15`–`step19` |
@@ -75,13 +75,16 @@ Because the derived data are included, any step can be run on its own. The main 
 | §8.1 secondary placebo cities (Ordos, Zhangjiakou, Yangquan) | `step49` |
 | §8.2 trading-day leads | `step50` |
 | §8.3 serial correlation and the standard errors | `step26`, `ar_inference.py` self-test |
+| §8.3 block wild bootstrap (exploratory, added in revision) | `step54`, Part B |
 | §8.4 Anderson-Rubin against Wald coverage | `ar_inference.py` self-test |
 | §8.5 secondary instrument set | `step32`, `step33` |
 | §8.6 registered robustness table (Table 20) | `step47`; `step49` (Hong Kong reduced form, cap-weighted premium); `step51` (Zenodo series, winter days); `step52` (offshore CNH conversion) |
+| §8.6 season-specific first stages (exploratory, added in revision) | `step54`, Part A |
 | §8.8 Deviations: placebo cities entered alone, as in the deposited code (item 1); calendar-day leads (item 2) | `step27`, `step28` |
 | §8.8 Deviations: eight-test Romano-Wolf family (item 9) | `step48` |
 | §8.8 Deviations: H-leg filter at 0.25 (item 10) | `step53` |
 | §9 within-day announcement test (H7) | `step29` (dates), `step30`, `step31` (exploratory follow-ups); `step50` (date coverage, 60 of 61 firms) |
+| §10 threshold and persistence analysis after Wu, Huang and Weng (2025) (exploratory, added in revision) | `step54`, Part C |
 
 ### Figures
 | Paper figure | Script | File |
